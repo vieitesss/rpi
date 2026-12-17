@@ -87,6 +87,7 @@ services:
       - ${RPI_DATA:?}/tandem:/backup/tandem:ro
       - ${RPI_DATA:?}/forgejo:/backup/forgejo:ro
       - ${RPI_DATA:?}/supernote:/backup/supernote:ro
+      - ${RPI_DATA:?}/notes:/backup/notes:ro
       - ${RPI_DATA:?}/esbozo/scenes:/backup/esbozo:ro
     ports:
       - 127.0.0.1:9050:9898
@@ -104,3 +105,11 @@ services:
       - ${RPI_DATA:?}/esbozo/scenes:/scenes
     ports:
       - 127.0.0.1:9070:4320
+
+  # Built from the upstream tag: keep the image tag and the build ref equal.
+  notes:
+    image: rpi/notes:0.1.0
+    build:
+      context: https://github.com/vieitesss/notes.git#v0.1.0
+    ports:
+      - 127.0.0.1:9080:3000

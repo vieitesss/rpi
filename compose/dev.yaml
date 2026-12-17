@@ -54,6 +54,14 @@ services:
     ports:
       - 127.0.0.1:19060:8080
 
+  # Built from the upstream tag: keep the image tag and the build ref equal.
+  notes:
+    image: rpi/notes:0.1.0
+    build:
+      context: https://github.com/vieitesss/notes.git#v0.1.0
+    ports:
+      - 127.0.0.1:19080:3000
+
   # One-off restic for `just dev-seed`; never started by `up`.
   restic:
     profiles: [seed]

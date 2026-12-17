@@ -13,11 +13,11 @@ compose() { "$here/compose.sh" "$env" "$@"; }
 data=/srv/rpi/$env
 if [[ $env == dev ]]; then
   # Dev starts empty or from `just dev-seed`.
-  mkdir -p "$data"/{vaultwarden,tandem,forgejo,supernote}
+  mkdir -p "$data"/{vaultwarden,tandem,forgejo,supernote,notes}
 else
   # Never let pro start on an empty dir that Docker created: a missing one
   # means the data was not put in place.
-  for dir in vaultwarden tandem forgejo supernote backrest/config backrest/data backrest/cache; do
+  for dir in vaultwarden tandem forgejo supernote notes backrest/config backrest/data backrest/cache; do
     [[ -d $data/$dir ]] || { echo "missing $data/$dir" >&2; exit 1; }
   done
   for dir in esbozo/scenes esbozo/dist; do

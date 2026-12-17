@@ -77,3 +77,12 @@ services:
     # The container runs as uid 1000 and keeps its database, blobs and config here.
     volumes:
       - ${RPI_DATA:?}/supernote:/data
+
+  notes:
+    <<: *service
+    mem_limit: 128m
+    environment:
+      PORT: "3000"
+      DATA_DIR: /data
+    volumes:
+      - ${RPI_DATA:?}/notes:/data
