@@ -17,12 +17,12 @@ services=(
   tandem=tcp:443
   tandem-backend=tcp:443
   home=tcp:443
-  glances=tcp:443
   forgejo=tcp:443
   forgejo-git=tcp:22
   backrest=tcp:443
   supernote=tcp:443
   esbozo=tcp:443
+  notes=tcp:443
 )
 service_tag() {
   case $1 in

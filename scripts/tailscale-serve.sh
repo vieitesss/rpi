@@ -12,11 +12,11 @@ pro=(
   tandem=9010
   tandem-backend=9011
   home=9020
-  glances=9030
   forgejo=9040
   backrest=9050
   supernote=9060
   esbozo=9070
+  notes=9080
 )
 for pair in "${pro[@]}"; do
   tailscale serve --service="svc:${pair%%=*}" --https=443 "http://127.0.0.1:${pair#*=}"
@@ -31,6 +31,7 @@ dev=(
   "8020=19020" # home
   "8040=19040" # forgejo
   "8060=19060" # supernote
+  "8080=19080" # notes
 )
 for pair in "${dev[@]}"; do
   tailscale serve --bg --https="${pair%%=*}" "http://127.0.0.1:${pair#*=}"

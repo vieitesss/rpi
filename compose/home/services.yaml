@@ -20,3 +20,6 @@
     - Esbozo:
         href: https://esbozo.{{HOMEPAGE_VAR_TAILNET_DOMAIN}}
         icon: mdi-draw
+    - Notes:
+        href: https://notes.{{HOMEPAGE_VAR_TAILNET_DOMAIN}}
+        icon: mdi-notebook
