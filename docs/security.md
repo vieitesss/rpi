@@ -22,10 +22,17 @@
 | `B2_ACCOUNT_KEY`      | `rpi-b2-account-key`   | Backrest, dev-seed restic  |
 | `RPI_RESTIC_PASSWORD` | `restic_password`      | Backrest, dev-seed restic  |
 | `NTFY_TOPIC`          | `ntfy_backup_error`    | Backrest failure alerts    |
-| `NOTES_API_TOKEN`     | `rpi-notes-api-token`  | Notes agent API (`/api/v1`) |
+| `NOTES_API_TOKEN`     | `rpi_static_credentials` (key `notes_api_token`) | Notes agent API (`/api/v1`) |
 
 `NOTES_API_TOKEN` is written to its own file, `~/.config/rpi/notes.env`, so the
 Notes container never receives the backup credentials.
+
+Keep at most 6 active secret versions in Secret Manager (the free allowance;
+disabled versions count, destroyed ones do not). Before creating a secret, add a
+key to the JSON secret `rpi_static_credentials` instead and reference it in
+`scripts/secrets.sh` as `rpi_static_credentials#<key>`. Changing a secret adds a
+version, so destroy the superseded one after the new one is deployed and
+verified.
 
 ## Backrest config
 
