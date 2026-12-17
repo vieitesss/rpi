@@ -28,6 +28,7 @@ else
   [[ -f $data/notes-app/dist/current/src/server.js ]] \
     || { echo "missing $data/notes-app/dist/current/src/server.js (run 'just notes-build' first)" >&2; exit 1; }
   "$here/secrets.sh" "$RPI_SECRETS"
+  "$here/secrets.sh" "${RPI_NOTES_SECRETS:?RPI_NOTES_SECRETS must point at the notes env file}" notes
 
   # Backrest owns config.json; merge only the git-tracked repos and plans in.
   # A failed read aborts the deploy: it must never look like "no config yet".

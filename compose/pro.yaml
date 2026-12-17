@@ -109,6 +109,8 @@ services:
   notes:
     image: node:22-alpine
     command: ["node", "/app/versions/current/src/server.js"]
+    # NOTES_API_TOKEN for /api/v1 (written by scripts/secrets.sh).
+    env_file: ${RPI_NOTES_SECRETS:?}
     volumes:
       - ${RPI_DATA:?}/notes-app/dist:/app/versions:ro
     ports:

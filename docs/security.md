@@ -22,6 +22,10 @@
 | `B2_ACCOUNT_KEY`      | `rpi-b2-account-key`   | Backrest, dev-seed restic  |
 | `RPI_RESTIC_PASSWORD` | `restic_password`      | Backrest, dev-seed restic  |
 | `NTFY_TOPIC`          | `ntfy_backup_error`    | Backrest failure alerts    |
+| `NOTES_API_TOKEN`     | `rpi-notes-api-token`  | Notes agent API (`/api/v1`) |
+
+`NOTES_API_TOKEN` is written to its own file, `~/.config/rpi/notes.env`, so the
+Notes container never receives the backup credentials.
 
 ## Backrest config
 

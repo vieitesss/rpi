@@ -4,6 +4,7 @@ set positional-arguments
 set dotenv-load
 
 export RPI_SECRETS := env_var('HOME') / ".config/rpi/secrets.env"
+export RPI_NOTES_SECRETS := env_var('HOME') / ".config/rpi/notes.env"
 
 default:
     just -l
