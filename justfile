@@ -42,3 +42,7 @@ agent *cmd:
 # Advance esbozo to origin/main (build, guard, swap, prune old Builds)
 esbozo-build *args:
     sudo ./scripts/esbozo-build.sh "$@"
+
+# Advance notes to origin/main (stage, guard, swap, prune old Builds)
+notes-build *args:
+    sudo ./scripts/notes-build.sh "$@"

@@ -104,10 +104,12 @@ services:
     ports:
       - 127.0.0.1:9070:4320
 
-  # Built from the upstream tag: keep the image tag and the build ref equal.
+  # current is a symlink that scripts/notes-build.sh repoints to the latest
+  # Build; the container is restarted to pick it up.
   notes:
-    image: rpi/notes:0.1.0
-    build:
-      context: https://github.com/vieitesss/notes.git#v0.1.0
+    image: node:22-alpine
+    command: ["node", "/app/versions/current/src/server.js"]
+    volumes:
+      - ${RPI_DATA:?}/notes-app/dist:/app/versions:ro
     ports:
       - 127.0.0.1:9080:3000

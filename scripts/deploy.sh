@@ -25,6 +25,8 @@ else
   done
   [[ -x $data/esbozo/dist/current/ez ]] \
     || { echo "missing $data/esbozo/dist/current/ez (run 'just esbozo-build' first)" >&2; exit 1; }
+  [[ -f $data/notes-app/dist/current/src/server.js ]] \
+    || { echo "missing $data/notes-app/dist/current/src/server.js (run 'just notes-build' first)" >&2; exit 1; }
   "$here/secrets.sh" "$RPI_SECRETS"
 
   # Backrest owns config.json; merge only the git-tracked repos and plans in.

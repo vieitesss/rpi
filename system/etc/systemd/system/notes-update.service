@@ -1,0 +1,13 @@
+[Unit]
+Description=Update notes from origin/main
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/<user>/rpi
+ExecStart=/home/<user>/rpi/scripts/notes-build.sh
+RemainAfterExit=no
+MemoryMax=256M
+MemorySwapMax=128M
+TimeoutStartSec=120

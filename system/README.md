@@ -16,6 +16,9 @@ that remote tools connect to.
 - **`esbozo-update.timer`**, **`esbozo-update.service`**: advances esbozo to
   `origin/main` every 15 minutes, keeps the last 3 Builds, and restarts only
   the esbozo container.
+- **`notes-update.timer`**, **`notes-update.service`**: advances notes to
+  `origin/main` every minute, keeps the last 3 Builds, and restarts only the
+  notes container.
 - **`-.slice.d/10-oomd.conf`**, **`user@.service.d/10-oomd.conf`**:
   systemd-oomd kills the cgroup behind sustained memory pressure or a full
   zram swap, instead of letting the Pi thrash until it stops responding.
@@ -82,6 +85,18 @@ sudo sed -i "s/<user>/$USER/g" /etc/systemd/system/esbozo-update.service /etc/sy
 sudo systemctl daemon-reload
 sudo systemctl enable --now esbozo-update.timer
 systemctl list-timers esbozo-update
+```
+
+### 6. Enable the notes Updater
+
+Same pattern as esbozo, polling `origin/main` every minute:
+
+```bash
+sudo ./scripts/notes-build.sh
+sudo sed -i "s/<user>/$USER/g" /etc/systemd/system/notes-update.service /etc/systemd/system/notes-update.timer
+sudo systemctl daemon-reload
+sudo systemctl enable --now notes-update.timer
+systemctl list-timers notes-update
 ```
 
 ### 6. Enable the User Services
