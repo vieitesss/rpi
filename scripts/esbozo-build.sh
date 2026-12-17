@@ -11,7 +11,8 @@ ESBOZO_REPO=${ESBOZO_REPO:-https://github.com/vieitesss/esbozo.git}
 ESBOZO_BRANCH=${ESBOZO_BRANCH:-main}
 ESBOZO_KEEP=${ESBOZO_KEEP:-3}
 ESBOZO_PORT=${ESBOZO_PORT:-9070}
-ESBOZO_NODE_IMAGE=${ESBOZO_NODE_IMAGE:-node:22.22.3-slim}
+# ez is a static binary, so any image runs it; this is the one pro runs it in.
+ESBOZO_IMAGE=${ESBOZO_IMAGE:-node:22.22.3-slim}
 ESBOZO_SCENES_UID=${ESBOZO_SCENES_UID:-1000}
 ESBOZO_SCENES_GID=${ESBOZO_SCENES_GID:-1000}
 
@@ -195,6 +196,12 @@ else
   # 3. Build in a memory-capped systemd scope.
   export PATH="/home/vieitesrpi/.local/share/pi-node/current/bin:$PATH"
   command -v node >/dev/null 2>&1 || die "node not found on PATH ($PATH)"
+  command -v go >/dev/null 2>&1 || die "go not found on PATH ($PATH)"
+  # The unit runs as root without HOME, so Go has no default module or build
+  # cache; keep both beside the Builds so they persist across runs.
+  export GOPATH="$ESBOZO_ROOT/go" GOCACHE="$ESBOZO_ROOT/go/cache"
+  # Start from an empty dist/ so no output a past build wrote gets staged.
+  rm -rf -- "$src/dist"
 
   (
     cd "$src"
@@ -204,7 +211,7 @@ else
       'corepack pnpm install --frozen-lockfile && node scripts/build.mjs'
   )
 
-  [[ -d "$src/dist" ]] || die "build succeeded but $src/dist is missing"
+  [[ -x "$src/dist/ez" ]] || die "build succeeded but $src/dist/ez is missing"
 
   # 4. Stage dist/ into a temporary directory before guarding.
   stage_dir="$dist_root/.${sha}.tmp.$$"
@@ -218,8 +225,8 @@ else
     -p "127.0.0.1:${PROBE_PORT}:4320" \
     -v "$stage_dir":/app/dist:ro \
     -v "$ESBOZO_ROOT/scenes":/scenes:ro \
-    --entrypoint node "$ESBOZO_NODE_IMAGE" \
-    /app/dist/cli.js serve /scenes --host 0.0.0.0 >/dev/null
+    --entrypoint /app/dist/ez "$ESBOZO_IMAGE" \
+    serve /scenes --host 0.0.0.0 >/dev/null
 
   wait_for_health "$PROBE_PORT" "$sha" \
     || die "guard failed: /api/health did not report build $sha within 30s"

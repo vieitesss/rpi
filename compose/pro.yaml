@@ -96,8 +96,8 @@ services:
     <<: *service
     image: node:22.22.3-slim
     mem_limit: 128m
-    entrypoint: ["node"]
-    command: ["/app/versions/current/cli.js", "serve", "/scenes", "--host", "0.0.0.0"]
+    entrypoint: ["/app/versions/current/ez"]
+    command: ["serve", "/scenes", "--host", "0.0.0.0"]
     volumes:
       - ${RPI_DATA:?}/esbozo/dist:/app/versions:ro
       - ${RPI_DATA:?}/esbozo/scenes:/scenes
