@@ -19,7 +19,7 @@ services:
       CORS_ORIGIN: https://${TAILNET_HOST:?}.${TAILNET_DOMAIN:?}:8010
 
   tandem-frontend:
-    image: ghcr.io/vieitesss/tandem-frontend:0.14.0
+    image: ghcr.io/vieitesss/tandem-frontend:0.14.1
     ports:
       - 127.0.0.1:19010:3000
 
