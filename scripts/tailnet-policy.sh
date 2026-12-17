@@ -15,7 +15,6 @@ api=https://api.tailscale.com/api/v2/tailnet/-
 services=(
   vaultwarden=tcp:443
   tandem=tcp:443
-  tandem-backend=tcp:443
   home=tcp:443
   forgejo=tcp:443
   forgejo-git=tcp:22
@@ -26,7 +25,7 @@ services=(
 )
 service_tag() {
   case $1 in
-    tandem | tandem-backend) echo tag:shared ;;
+    tandem) echo tag:shared ;;
     *) echo tag:private ;;
   esac
 }

@@ -12,3 +12,7 @@ is served on ports of the host name instead:
 `https://<host>.<tailnet>.ts.net:<port>`. The Services themselves and the
 policy grants are created through the Tailscale API
 (`scripts/tailnet-policy.sh`); the host side is `scripts/tailscale-serve.sh`.
+
+Because Services are scarce, an app gets one Service, not one per container:
+Tandem's backend publishes no port and is reached through the frontend's
+`/api` proxy, live updates included.

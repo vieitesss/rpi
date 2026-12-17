@@ -14,16 +14,12 @@ services:
       - 127.0.0.1:19000:80
 
   tandem-backend:
-    image: ghcr.io/vieitesss/tandem-backend:0.8.1-c13e664a
+    image: ghcr.io/vieitesss/tandem-backend:0.9.0
     environment:
       CORS_ORIGIN: https://${TAILNET_HOST:?}.${TAILNET_DOMAIN:?}:8010
-    ports:
-      - 127.0.0.1:19011:4000
 
   tandem-frontend:
-    image: ghcr.io/vieitesss/tandem-frontend:0.13.1-ee129977
-    environment:
-      NEXT_PUBLIC_SSE_BASE_URL: https://${TAILNET_HOST:?}.${TAILNET_DOMAIN:?}:8011
+    image: ghcr.io/vieitesss/tandem-frontend:0.14.0
     ports:
       - 127.0.0.1:19010:3000
 

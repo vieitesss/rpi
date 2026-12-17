@@ -14,6 +14,7 @@ services:
     volumes:
       - ${RPI_DATA:?}/vaultwarden:/data
 
+  # Publishes no port: browsers reach it through tandem-frontend's /api.
   tandem-backend:
     <<: *service
     mem_limit: 1g
@@ -35,7 +36,9 @@ services:
     <<: *service
     mem_limit: 256m
     environment:
-      # Server-side proxy for /api; stays on the compose network.
+      # Server-side proxy for /api, live updates (SSE) included; stays on the
+      # compose network. Leave NEXT_PUBLIC_SSE_BASE_URL unset: it would send
+      # browsers straight to the backend.
       API_BASE_URL: http://tandem-backend:4000
     depends_on:
       tandem-backend:

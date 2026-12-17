@@ -440,7 +440,6 @@ svg[data-preset="editorial"][data-animation="trace"] [data-animate="node"] { ani
         <path data-edge-from="tailscaled" data-edge-to="glances" data-edge-key="2" data-composition-points="450,312;490,312;490,177;530,177" d="M 450 312 L 482 312 Q 490 312 490 304 L 490 185 Q 490 177 498 177 L 530 177" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="tailscaled" data-edge-to="vaultwarden" data-edge-key="3" data-composition-points="450,312;490,312;490,267;530,267" d="M 450 312 L 482 312 Q 490 312 490 304 L 490 275 Q 490 267 498 267 L 530 267" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="tailscaled" data-edge-to="tandem_web" data-edge-key="4" data-composition-points="450,312;490,312;490,357;530,357" d="M 450 312 L 482 312 Q 490 312 490 320 L 490 349 Q 490 357 498 357 L 530 357" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="tailscaled" data-edge-to="tandem_api" data-edge-key="5" data-composition-points="450,312;490,312;490,447;530,447" d="M 450 312 L 482 312 Q 490 312 490 320 L 490 439 Q 490 447 498 447 L 530 447" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="tailscaled" data-edge-to="forgejo" data-edge-key="6" data-composition-points="450,312;490,312;490,537;530,537" d="M 450 312 L 482 312 Q 490 312 490 320 L 490 529 Q 490 537 498 537 L 530 537" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="tailscaled" data-edge-to="backrest" data-edge-key="7" data-composition-points="370,564;370,680;760,680" d="M 370 564 L 370 672 Q 370 680 378 680 L 760 680" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         <g data-graph-role="automatic-crossover" style="--step:8">
@@ -542,15 +541,15 @@ svg[data-preset="editorial"][data-animation="trace"] [data-animate="node"] { ani
         <text x="605" y="371" class="t-muted" font-size="9" text-anchor="middle">127.0.0.1:9010</text>
         </g>
 
-        <g id="node-tandem_api" data-node-id="tandem_api" data-node-label="Tandem API" tabindex="0" role="button" aria-label="Focus Tandem API, 127.0.0.1:9011 · PGlite, Raspberry Pi host" aria-pressed="false" data-node-kind="backend" data-node-sublabel="127.0.0.1:9011 · PGlite" data-node-context="Raspberry Pi host">
-          <title>Tandem API · 127.0.0.1:9011 · PGlite · Raspberry Pi host</title>
+        <g id="node-tandem_api" data-node-id="tandem_api" data-node-label="Tandem API" tabindex="0" role="button" aria-label="Focus Tandem API, internal :4000 · PGlite, Raspberry Pi host" aria-pressed="false" data-node-kind="backend" data-node-sublabel="internal :4000 · PGlite" data-node-context="Raspberry Pi host">
+          <title>Tandem API · internal :4000 · PGlite · Raspberry Pi host</title>
           <rect x="530" y="420" width="150" height="54" rx="6" class="c-mask"/>
           <rect x="530" y="420" width="150" height="54" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(536 426) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="605" y="445" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Tandem API</text>
-        <text x="605" y="461" class="t-muted" font-size="9" text-anchor="middle">127.0.0.1:9011 · PGlite</text>
+        <text x="605" y="461" class="t-muted" font-size="9" text-anchor="middle">internal :4000 · PGlite</text>
         </g>
 
         <g id="node-forgejo" data-node-id="forgejo" data-node-label="Forgejo" tabindex="0" role="button" aria-label="Focus Forgejo, :9040 · ssh :2222, Raspberry Pi host" aria-pressed="false" data-node-kind="backend" data-node-sublabel=":9040 · ssh :2222" data-node-context="Raspberry Pi host">

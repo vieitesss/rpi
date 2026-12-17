@@ -10,7 +10,6 @@ set -euo pipefail
 pro=(
   vaultwarden=9000
   tandem=9010
-  tandem-backend=9011
   home=9020
   forgejo=9040
   backrest=9050
@@ -27,7 +26,6 @@ tailscale serve --service=svc:forgejo-git --tcp=22 tcp://127.0.0.1:2222
 dev=(
   "8000=19000" # vaultwarden
   "8010=19010" # tandem
-  "8011=19011" # tandem-backend
   "8020=19020" # home
   "8040=19040" # forgejo
   "8060=19060" # supernote

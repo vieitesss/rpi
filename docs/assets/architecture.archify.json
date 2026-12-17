@@ -157,7 +157,7 @@
       "id": "tandem_api",
       "type": "backend",
       "label": "Tandem API",
-      "sublabel": "127.0.0.1:9011 \u00b7 PGlite",
+      "sublabel": "internal :4000 \u00b7 PGlite",
       "pos": [
         530,
         420
@@ -413,23 +413,6 @@
         [
           490,
           357.0
-        ]
-      ]
-    },
-    {
-      "from": "tailscaled",
-      "to": "tandem_api",
-      "variant": "emphasis",
-      "fromSide": "right",
-      "toSide": "left",
-      "via": [
-        [
-          490,
-          312
-        ],
-        [
-          490,
-          447.0
         ]
       ]
     },
