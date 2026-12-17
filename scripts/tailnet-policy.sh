@@ -73,8 +73,15 @@ case $cmd in
   services)
     for pair in "${services[@]}"; do
       name=${pair%%=*}
-      body=$(jq -n --arg name "svc:$name" --arg port "${pair#*=}" --arg tag "$(service_tag "$name")" \
-        '{name: $name, comment: "rpi pro (docker compose), served by scripts/tailscale-serve.sh", ports: [$port], tags: [$tag]}')
+      # Updating an existing Service needs its addrs echoed back in the PUT
+      # body; a new one answers 404 here and gets addrs allocated by the PUT.
+      addrs=null
+      if existing=$(call "$api/services/svc:$name" 2>/dev/null); then
+        addrs=$(jq -c '.addrs // empty' <<<"$existing")
+      fi
+      body=$(jq -n --arg name "svc:$name" --arg port "${pair#*=}" --arg tag "$(service_tag "$name")" --argjson addrs "${addrs:-null}" \
+        '{name: $name, comment: "rpi pro (docker compose), served by scripts/tailscale-serve.sh", ports: [$port], tags: [$tag]}
+         + (if ($addrs | type) == "array" and ($addrs | length) > 0 then {addrs: $addrs} else {} end)')
       # One refused Service must not block the rest, and the API explains a
       # refusal only in the response body.
       if reply=$(curl -sS --fail-with-body -H @"$auth" -X PUT -H 'Content-Type: application/json' \
