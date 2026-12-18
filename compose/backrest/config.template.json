@@ -240,7 +240,7 @@
     {
       "id": "notes",
       "uri": "b2:${B2_BUCKET}:/kubernetes-pvcs/pro/notes",
-      "guid": "7df3b9e52e08a624f438b28a5d807874a2430512e04644e89e358232b67431f0",
+      "guid": "307356684a345ffb76ae8d53e32d369364ae9fb8ebe20319b9fb7248354bb31c",
       "env": [
         "RESTIC_PASSWORD=${RPI_RESTIC_PASSWORD}"
       ],
